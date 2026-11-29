@@ -66,7 +66,8 @@ Pages serves static files: HTML, CSS, JavaScript, images and downloads. It [does
 
 ## More
 
-- Interactive apps: [ninetrees.com/apps](https://ninetrees.com/apps)
+- [Web Apps](apps/) — descriptions and links to try the browser tools.
+- Full collection and downloads: [ninetrees.com/apps](https://ninetrees.com/apps)
 - [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 - [Creating a GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 - [About GitHub Pages and Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll) (how Markdown pages like this one are turned into HTML)
