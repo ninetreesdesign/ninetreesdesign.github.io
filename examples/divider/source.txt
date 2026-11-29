@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Single-file voltage divider calculator; a worked example of a GitHub Pages browser tool.">
+<title>Voltage divider calculator</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin-top: .75rem; }
+  input { width: 8rem; }
+  output { font-weight: bold; }
+</style>
+</head>
+<body>
+<p><a href="../../github-for-engineers-and-artists.html">Back to the guide</a></p>
+<h1>Voltage divider</h1>
+<p>Vout = Vin × R2 / (R1 + R2). Runs entirely in your browser.</p>
+<label>Vin (V) <input id="vin" type="number" value="5" step="any"></label>
+<label>R1 (Ω) <input id="r1" type="number" value="10000" min="0" step="any"></label>
+<label>R2 (Ω) <input id="r2" type="number" value="10000" min="0" step="any"></label>
+<p>Vout = <output id="vout" aria-live="polite"></output></p><p>Example: 5 V with 10,000 Ω / 10,000 Ω gives 2.500 V.</p><p>Ideal, unloaded divider. Resistor tolerance, loading and power ratings are excluded.</p><noscript>Enable JavaScript to calculate. The example above is still readable.</noscript>
+<script>
+  function divider(vin, r1, r2) {
+    if (![vin, r1, r2].every(Number.isFinite) || r1 < 0 || r2 < 0 || !Number.isFinite(r1 + r2) || r1 + r2 === 0) return NaN;
+    return vin * r2 / (r1 + r2);
+  }
+  const $ = id => document.getElementById(id);
+  const num = id => $(id).value.trim() === "" ? NaN : Number($(id).value);
+  function update() {
+    const v = divider(num("vin"), num("r1"), num("r2"));
+    $("vout").textContent = Number.isFinite(v) ? v.toFixed(3) + " V" : "check inputs";
+  }
+  document.querySelectorAll("input").forEach(el => el.addEventListener("input", update));
+  update();
+</script>
+</body>
+</html>
